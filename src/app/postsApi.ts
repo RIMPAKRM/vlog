@@ -8,6 +8,26 @@ interface PostsArgs {
   skip: number
 }
 
+interface AddPostArgs {
+  title: string
+  body: string
+  tags: string[]
+  userId?: number
+}
+
+interface AddPostResponse {
+  id: number
+  title: string
+  body: string
+  userId: number
+  tags: string[]
+  reactions?: {
+    likes: number
+    dislikes: number
+  }
+  views?: number
+}
+
 export const postsApi = createApi({
   reducerPath: 'postsApi',
   baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com' }),
@@ -38,6 +58,13 @@ export const postsApi = createApi({
     getTags: builder.query<string[], void>({
       query: () => '/posts/tag-list',
     }),
+    addPost: builder.mutation<AddPostResponse, AddPostArgs>({
+      query: (body) => ({
+        url: '/posts/add',
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 })
 
@@ -46,4 +73,5 @@ export const {
   useGetPostQuery,
   useGetPostCommentsQuery,
   useGetTagsQuery,
+  useAddPostMutation,
 } = postsApi

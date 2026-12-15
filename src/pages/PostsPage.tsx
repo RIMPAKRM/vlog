@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useGetPostsQuery, useGetTagsQuery } from '../app/postsApi'
+import { PAGE_SIZE } from '../constants'
 import type { PostsResponse } from '../types/post'
 import PostCard from '../components/PostCard'
-
-const PAGE_SIZE = 12
 
 function PostsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -118,17 +117,22 @@ function PostsPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="mb-2 flex items-center justify-between">
         <h1 className="text-3xl font-bold text-gray-900">Блог</h1>
-        <p className="flex items-center text-sm text-gray-500">
-          Всего постов: {data.total}
-          {isFetching && (
-            <span
-              className="spinner-border spinner-border-sm ms-2 text-indigo-600"
-              role="status"
-            >
-              <span className="visually-hidden">Обновление...</span>
-            </span>
-          )}
-        </p>
+        <div className="flex items-center gap-4">
+          <p className="flex items-center text-sm text-gray-500">
+            Всего постов: {data.total}
+            {isFetching && (
+              <span
+                className="spinner-border spinner-border-sm ms-2 text-indigo-600"
+                role="status"
+              >
+                <span className="visually-hidden">Обновление...</span>
+              </span>
+            )}
+          </p>
+          <Link to="/posts/new" className="btn btn-primary btn-sm">
+            + Создать пост
+          </Link>
+        </div>
       </div>
 
       <div className="mb-6 flex flex-wrap items-end gap-4">

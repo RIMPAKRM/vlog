@@ -10,6 +10,8 @@ import {
   persistStore,
 } from 'redux-persist'
 import storage from 'redux-persist/es/storage'
+import { authApi } from './authApi'
+import authReducer from './authSlice'
 import favoritesReducer from './favoritesSlice'
 import { postsApi } from './postsApi'
 
@@ -17,12 +19,14 @@ const persistConfig = {
   key: 'root',
   version: 1,
   storage,
-  whitelist: ['favorites'],
+  whitelist: ['favorites', 'auth'],
 }
 
 const rootReducer = combineReducers({
   [postsApi.reducerPath]: postsApi.reducer,
+  [authApi.reducerPath]: authApi.reducer,
   favorites: favoritesReducer,
+  auth: authReducer,
 })
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)
@@ -34,7 +38,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(postsApi.middleware),
+    }).concat(postsApi.middleware, authApi.middleware),
 })
 
 export const persistor = persistStore(store)
