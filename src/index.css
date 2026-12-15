@@ -1,4 +1,16 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
+@layer bootstrap, theme, base, components, utilities;
+
+@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css' layer(bootstrap);
+
+@theme {
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
 }
