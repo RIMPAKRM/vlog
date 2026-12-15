@@ -4,6 +4,7 @@ import {
   useGetPostCommentsQuery,
   useGetPostQuery,
 } from '../app/postsApi'
+import FavoriteButton from '../components/FavoriteButton'
 
 function PostPage() {
   const { id } = useParams<{ id: string }>()
@@ -74,6 +75,11 @@ function PostPage() {
               Просмотры:{' '}
               <strong className="text-gray-900">{post.views}</strong>
             </span>
+            <FavoriteButton
+              postId={post.id}
+              withLabel
+              className="ml-auto"
+            />
           </div>
 
           <p className="whitespace-pre-line text-base leading-relaxed text-gray-700">

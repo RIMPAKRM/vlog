@@ -1,15 +1,20 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import FavoritesPage from './pages/FavoritesPage'
+import NotFoundPage from './pages/NotFoundPage'
 import PostPage from './pages/PostPage'
 import PostsPage from './pages/PostsPage'
-import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<PostsPage />} />
-        <Route path="/posts/:id" element={<PostPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<PostsPage />} />
+          <Route path="/posts/:id" element={<PostPage />} />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )
